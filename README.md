@@ -1,4 +1,4 @@
-# Student Mark Management
+# Student Mark Management V1
 
 A simple Django-based student marks management project with additional standalone student management scripts.
 
