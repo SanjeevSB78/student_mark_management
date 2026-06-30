@@ -1,0 +1,37 @@
+{
+    "sanjeev": {
+        "Maths": 100,
+        "Science": 78,
+        "English": 98
+    },
+    "peter parker": {
+        "Maths": 99,
+        "Science": 99,
+        "English": 98
+    },
+    "miles morales": {
+        "Maths": 97,
+        "Science": 90,
+        "English": 96
+    },
+    "eddie brock": {
+        "Maths": 78,
+        "Science": 65,
+        "English": 36
+    },
+    "flash thompson": {
+        "Maths": 48,
+        "Science": 36,
+        "English": 42
+    },
+    "gwen stacy": {
+        "Maths": 100,
+        "Science": 99,
+        "English": 100
+    },
+    "navneeth": {
+        "Maths": 99,
+        "Science": 100,
+        "English": 89
+    }
+}
