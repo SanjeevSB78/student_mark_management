@@ -16,8 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from students.views import home
+from django.urls import path, include
+from students.views import (
+    home,
+    add_student,
+    view_students,
+    update_student,
+    delete_student,
+    ai_report
+)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',home),
+    path('add/', add_student),
+    path('view/', view_students),
+    path("update/<int:id>/", update_student),
+    path("delete/<int:id>/", delete_student),
+    path("ai/<int:id>/", ai_report, name="ai_report"),
+    path("", include("accounts.urls")),
+    
 ]

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+        <h3>
+            🤖 AI Student Report
+        </h3>
+    </div>
+
+    <div class="card-body">
+
+        <h4>{{ student.name }}</h4>
+
+        <hr>
+
+        <p><strong>Maths:</strong> {{ student.maths }}</p>
+
+        <p><strong>Science:</strong> {{ student.science }}</p>
+
+        <p><strong>English:</strong> {{ student.english }}</p>
+
+        <hr>
+
+        <h4>
+            Average :
+            <span class="text-primary">
+                {{ average }}%
+            </span>
+        </h4>
+
+        <h4>
+            Prediction :
+            <span class="text-success">
+                {{ result }}
+            </span>
+        </h4>
+
+        <h4>
+            Performance :
+            {{ performance }}
+        </h4>
+
+        <br>
+
+        <a href="/view/" class="btn btn-primary">
+            ← Back
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

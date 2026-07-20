@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">🎓 Student Dashboard</h2>
+    <p class="text-muted">
+        Manage students and view AI-powered performance predictions.
+    </p>
+</div>
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body text-center">
+                <h5>👨‍🎓 Students</h5>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body text-center">
+                <h5>📈 Average</h5>
+                <h2>{{ average_marks }}%</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark shadow">
+            <div class="card-body text-center">
+                <h5>🟢 Pass</h5>
+                <h2>{{ pass_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body text-center">
+                <h5>🔴 Fail</h5>
+                <h2>{{ fail_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="row mb-3">
+
+    <div class="col-md-8">
+
+        <h3 class="fw-bold">
+            All Students
+        </h3>
+
+        <p class="text-muted mb-0">
+            View and manage all student records.
+        </p>
+
+    </div>
+
+    <form method="GET">
+
+    <div class="input-group">
+
+        <input
+            type="text"
+            class="form-control"
+            name="search"
+            placeholder="Search student..."
+            value="{{ request.GET.search }}">
+
+        <button class="btn btn-primary">
+            <i class="bi bi-search"></i>
+        </button>
+
+    </div>
+
+</form>
+
+</div>
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">
+        <i class="bi bi-table"></i> Student Records
+    </h4>
+</div>
+
+    <div class="card-body">
+
+        <table class="table table-striped table-hover text-center align-middle">
+
+            <thead class="table-primary">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Maths</th>
+                    <th>Science</th>
+                    <th>English</th>
+                    <th>AI Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for student in students %}
+
+                <tr>
+
+                    <td>{{ student.id }}</td>
+
+                    <td>{{ student.name }}</td>
+
+                    <td>{{ student.maths }}</td>
+
+                    <td>{{ student.science }}</td>
+
+                    <td>{{ student.english }}</td>
+
+                    <td>
+
+{% if student.ai_result == "Pass" %}
+
+<span class="badge bg-success">
+    PASS
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+    FAIL
+</span>
+
+{% endif %}
+
+</td>
+
+                    <td>
+
+    <a href="/update/{{ student.id }}/"
+       class="btn btn-warning btn-sm me-2">
+        <i class="bi bi-pencil-square"></i>
+    </a>
+
+    <a href="/delete/{{ student.id }}/"
+       class="btn btn-danger btn-sm"
+       onclick="return confirm('Delete this student?')">
+        <i class="bi bi-trash"></i>
+    </a>
+    <a href="/ai/{{ student.id }}/"
+   class="btn btn-success btn-sm ms-2">
+    <i class="bi bi-robot"></i>
+</a>
+
+</td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+                        No students found.
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}
